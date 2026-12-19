@@ -173,6 +173,11 @@
       {
         "skillId": "evade-extender",
         "level": 1
+      },
+      {
+        "skillId": "burst-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/pink_rathian_longsword.webp"
@@ -731,7 +736,7 @@
     "name": "隱密配劍",
     "nameEn": "Hidden Saber",
     "type": "long-sword",
-    "attack": 2082,
+    "attack": 2186,
     "element": null,
     "affinity": 40,
     "spSkill": "【SP】氣刃兜割 Lv3",
@@ -1070,5 +1075,93 @@
       }
     ],
     "image": "/images/weapons/brachydios_longsword.webp"
+  },
+  {
+    "id": "violet_mizutsune_longsword",
+    "name": "破邪之太刀隱線蛺蝶",
+    "nameEn": "Pure Sword Ichimonji",
+    "type": "long-sword",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】氣刃兜割 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_longsword.webp"
+  },
+  {
+    "id": "acidic_glavenus_longsword",
+    "name": "罪罰偃月刀",
+    "nameEn": "Acid Scimitar",
+    "type": "long-sword",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】氣刃兜割 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_longsword.webp"
+  },
+  {
+    "id": "amatsu_longsword",
+    "name": "凶刀【催花雨】",
+    "nameEn": "Ominous Spring",
+    "type": "long-sword",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】氣刃兜割 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_longsword.webp"
+  },
+  {
+    "id": "daimyohermitaur_longsword",
+    "name": "蟹鉗大鐮",
+    "nameEn": "Crab Cutter",
+    "type": "long-sword",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】氣刃兜割 Lv3",
+    "skills": [
+      {
+        "skillId": "sp-gauge-shield",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_longsword.webp"
   }
 ]

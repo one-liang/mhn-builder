@@ -69,6 +69,11 @@
       {
         "skillId": "earplugs",
         "level": 1
+      },
+      {
+        "skillId": "water-attack-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/coral_pukeipukei_lance.webp"
@@ -644,7 +649,7 @@
     "name": "隱密尖槍",
     "nameEn": "Hidden Hastur",
     "type": "lance",
-    "attack": 2082,
+    "attack": 2186,
     "element": null,
     "affinity": 40,
     "spSkill": "【SP】突進 Lv3",
@@ -946,5 +951,93 @@
       }
     ],
     "image": "/images/weapons/brachydios_lance.webp"
+  },
+  {
+    "id": "violet_mizutsune_lance",
+    "name": "破邪之槍御先稻荷",
+    "nameEn": "Pure Spear Osaki",
+    "type": "lance",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】突進 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_lance.webp"
+  },
+  {
+    "id": "acidic_glavenus_lance",
+    "name": "硫鐵化合",
+    "nameEn": "Sulfurteinn Keton",
+    "type": "lance",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】突進 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_lance.webp"
+  },
+  {
+    "id": "amatsu_lance",
+    "name": "凶矛【凌雲】",
+    "nameEn": "Ominous Cloud",
+    "type": "lance",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】突進 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_lance.webp"
+  },
+  {
+    "id": "daimyohermitaur_lance",
+    "name": "骨爪長槍",
+    "nameEn": "Bone Claw Lance",
+    "type": "lance",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】突進 Lv3",
+    "skills": [
+      {
+        "skillId": "revenge-guard",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_lance.webp"
   }
 ]

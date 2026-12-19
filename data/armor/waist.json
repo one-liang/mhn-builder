@@ -1449,5 +1449,105 @@
     ],
     "driftstoneSlots": 1,
     "image": "/images/armor/aurora-somnacanth-waist.webp"
+  },
+  {
+    "id": "amatsu-waist",
+    "name": "荒天【帶】",
+    "nameEn": "Tempest Obi",
+    "setName": "荒天",
+    "setNameEn": "Tempest",
+    "part": "waist",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "amatsu-conversion",
+        "level": 1
+      },
+      {
+        "skillId": "latent-power-secret",
+        "level": 1
+      },
+      {
+        "skillId": "latent-power",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/amatsu-waist.webp"
+  },
+  {
+    "id": "daimyohermitaur-waist",
+    "name": "大名蟹腰甲",
+    "nameEn": "Hermitaur Coil",
+    "setName": "大名蟹",
+    "setNameEn": "Daimyo Hermitaur",
+    "part": "waist",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "guard-reflect",
+        "level": 1
+      },
+      {
+        "skillId": "resolute",
+        "level": 1
+      },
+      {
+        "skillId": "guard-sp-charge",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/daimyohermitaur-waist.webp"
+  },
+  {
+    "id": "acidic-glavenus-waist",
+    "name": "斬黃腰甲",
+    "nameEn": "Acidic Glavenus Coil",
+    "setName": "斬黃",
+    "setNameEn": "Acidic Glavenus",
+    "part": "waist",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "attack-boost-peak",
+        "level": 1
+      },
+      {
+        "skillId": "lock-on-enhancement",
+        "level": 1
+      },
+      {
+        "skillId": "attack-activation",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/acidic-glavenus-waist.webp"
+  },
+  {
+    "id": "violet-mizutsune-waist",
+    "name": "陰陽術者【束帶】",
+    "nameEn": "Onmyo Ateobi",
+    "setName": "陰陽術者",
+    "setNameEn": "Onmyo",
+    "part": "waist",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "hi-fire",
+        "level": 1
+      },
+      {
+        "skillId": "sp-undercurrent",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/violet-mizutsune-waist.webp"
   }
 ]

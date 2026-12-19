@@ -1249,28 +1249,20 @@
     "id": "focus",
     "name": "集中",
     "nameEn": "Focus",
-    "description": "蓄力攻擊的蓄力時間縮短5～30%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加5～30%",
-    "maxLevel": 5,
+    "description": "蓄力攻擊的蓄力時間縮短10～30%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加10～30%",
+    "maxLevel": 3,
     "category": "utility",
     "levels": [
       {
         "level": 1,
-        "effect": "蓄力攻擊的蓄力時間縮短5%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加5%"
-      },
-      {
-        "level": 2,
         "effect": "蓄力攻擊的蓄力時間縮短10%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加10%"
       },
       {
-        "level": 3,
-        "effect": "蓄力攻擊的蓄力時間縮短15%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加15%"
-      },
-      {
-        "level": 4,
+        "level": 2,
         "effect": "蓄力攻擊的蓄力時間縮短20%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加20%"
       },
       {
-        "level": 5,
+        "level": 3,
         "effect": "蓄力攻擊的蓄力時間縮短30%，且雙劍、太刀、狩獵笛、充能斧、斬擊斧、操蟲棍的計量表上升率增加30%"
       }
     ]
@@ -3430,6 +3422,212 @@
       {
         "level": 3,
         "effect": "除了Lv1的效果外，透過蓄力攻擊造成的傷害增加25%"
+      }
+    ]
+  },
+  {
+    "id": "paralytic-surge",
+    "name": "蓄力【麻痺】",
+    "nameEn": "Paralytic Surge",
+    "description": "每當魔物陷入麻痺狀態，攻擊力+100～300、SP計量表+100%（最多1～3次）",
+    "maxLevel": 3,
+    "category": "attack",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "每當魔物陷入麻痺狀態，攻擊力+100、SP計量表+100%（最多1次）"
+      },
+      {
+        "level": 2,
+        "effect": "每當魔物陷入麻痺狀態，攻擊力+200、SP計量表+100%（最多2次）"
+      },
+      {
+        "level": 3,
+        "effect": "每當魔物陷入麻痺狀態，攻擊力+300、SP計量表+100%（最多3次）"
+      }
+    ]
+  },
+  {
+    "id": "amatsu-storm-edge",
+    "name": "嵐龍的嵐渦刃",
+    "nameEn": "Amatsu Stormblade",
+    "description": "在SP技能最先命中位置做出多次切斷傷害",
+    "maxLevel": 1,
+    "category": "attack",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "在SP技能最先命中位置做出多次切斷傷害"
+      }
+    ]
+  },
+  {
+    "id": "revenge-guard",
+    "name": "堅守攻勢",
+    "nameEn": "Steadfast Offense",
+    "description": "防禦後10秒之內造成的傷害增加5～30%",
+    "maxLevel": 5,
+    "category": "attack",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "防禦後10秒之內造成的傷害增加5%"
+      },
+      {
+        "level": 2,
+        "effect": "防禦後10秒之內造成的傷害增加10%"
+      },
+      {
+        "level": 3,
+        "effect": "防禦後10秒之內造成的傷害增加15%"
+      },
+      {
+        "level": 4,
+        "effect": "防禦後10秒之內造成的傷害增加20%"
+      },
+      {
+        "level": 5,
+        "effect": "防禦後10秒之內造成的傷害增加30%"
+      }
+    ]
+  },
+  {
+    "id": "latent-power-secret",
+    "name": "力量解放．境界",
+    "nameEn": "Advanced Latent Power",
+    "description": "技能「力量解放」達Lv5或以上時，效果會變得容易發動",
+    "maxLevel": 2,
+    "category": "attack",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "技能「力量解放」達Lv5或以上時，效果會變得容易發動"
+      },
+      {
+        "level": 2,
+        "effect": "技能「力量解放」達Lv5或以上時，效果會變得更容易發動"
+      }
+    ]
+  },
+  {
+    "id": "part-breaker-secret",
+    "name": "破壞王．境界",
+    "nameEn": "Advanced Partbreaker",
+    "description": "發動Lv5或以上的技能「破壞王」時，攻擊可破壞的部位時，累積傷害+20～40%",
+    "maxLevel": 2,
+    "category": "attack",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "發動Lv5或以上的技能「破壞王」時，攻擊可破壞的部位時，累積傷害+20%"
+      },
+      {
+        "level": 2,
+        "effect": "發動Lv5或以上的技能「破壞王」時，攻擊可破壞的部位時，累積傷害+40%"
+      }
+    ]
+  },
+  {
+    "id": "lock-on-enhancement",
+    "name": "穿眼",
+    "nameEn": "Piercing Gaze",
+    "description": "攻擊鎖定部位時，會依據肉質硬度使攻擊更容易奏效",
+    "maxLevel": 1,
+    "category": "attack",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "攻擊鎖定部位時，會依據肉質硬度使攻擊更容易奏效"
+      }
+    ]
+  },
+  {
+    "id": "taunt",
+    "name": "矢面的覺悟",
+    "nameEn": "Provoker",
+    "description": "提升完美迴避的發生機率，極些微減輕防禦時的傷害和後仰，但變得較容易成為目標（發動SP技能後會更容易成為目標）",
+    "maxLevel": 1,
+    "category": "utility",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "提升完美迴避的發生機率，極些微減輕防禦時的傷害和後仰，但變得較容易成為目標（發動SP技能後會更容易成為目標）"
+      }
+    ]
+  },
+  {
+    "id": "fire-attack-boost-secret",
+    "name": "火屬性攻擊強化．境界",
+    "nameEn": "Advanced Fire Attack",
+    "description": "發動Lv5以上的技能「火屬性攻擊強化」時，火屬性攻擊力增加200～400",
+    "maxLevel": 2,
+    "category": "element",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "發動Lv5以上的技能「火屬性攻擊強化」時，火屬性攻擊力增加200"
+      },
+      {
+        "level": 2,
+        "effect": "發動Lv5以上的技能「火屬性攻擊強化」時，火屬性攻擊力增加400"
+      }
+    ]
+  },
+  {
+    "id": "amatsu-conversion",
+    "name": "嵐龍的驟天",
+    "nameEn": "Amatsu Squall",
+    "description": "增加武器屬性攻擊力，幅度為武器攻擊力的10～35%",
+    "maxLevel": 3,
+    "category": "element",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "增加武器屬性攻擊力，幅度為武器攻擊力的10%"
+      },
+      {
+        "level": 2,
+        "effect": "增加武器屬性攻擊力，幅度為武器攻擊力的20%"
+      },
+      {
+        "level": 3,
+        "effect": "增加武器屬性攻擊力，幅度為武器攻擊力的35%"
+      }
+    ]
+  },
+  {
+    "id": "jump-master",
+    "name": "跳躍鐵人",
+    "nameEn": "Jump Master",
+    "description": "在空中時受傷害時不會再後仰",
+    "maxLevel": 1,
+    "category": "utility",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "在空中時受傷害時不會再後仰"
+      }
+    ]
+  },
+  {
+    "id": "sp-gauge-shield",
+    "name": "剛甲身",
+    "nameEn": "Ironclad",
+    "description": "受到攻擊時，消耗30%SP計量表以獲得對該攻擊的防禦力增加50～200",
+    "maxLevel": 3,
+    "category": "defense",
+    "levels": [
+      {
+        "level": 1,
+        "effect": "受到攻擊時，消耗30%SP計量表以獲得對該攻擊的防禦力增加50"
+      },
+      {
+        "level": 2,
+        "effect": "受到攻擊時，消耗30%SP計量表以獲得對該攻擊的防禦力增加100"
+      },
+      {
+        "level": 3,
+        "effect": "受到攻擊時，消耗30%SP計量表以獲得對該攻擊的防禦力增加200"
       }
     ]
   }

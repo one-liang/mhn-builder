@@ -246,6 +246,13 @@
       "icon": "/images/monster-crests/mizutsune.webp"
     },
     {
+      "id": "violetmizutsune",
+      "name": "焰狐龍",
+      "nameEn": "Violet Mizutsune",
+      "aliases": [],
+      "icon": "/images/monster-crests/violetmizutsune.webp"
+    },
+    {
       "id": "teostra",
       "name": "炎王龍",
       "nameEn": "Teostra",
@@ -356,6 +363,13 @@
       "nameEn": "Glavenus",
       "aliases": [],
       "icon": "/images/monster-crests/glavenus.webp"
+    },
+    {
+      "id": "acidicglavenus",
+      "name": "硫斬龍",
+      "nameEn": "Acidic Glavenus",
+      "aliases": [],
+      "icon": "/images/monster-crests/acidicglavenus.webp"
     },
     {
       "id": "chameleos",
@@ -482,6 +496,20 @@
       "nameEn": "Brachydios",
       "aliases": [],
       "icon": "/images/monster-crests/brachydios.webp"
+    },
+    {
+      "id": "amatsu",
+      "name": "嵐龍",
+      "nameEn": "Amatsu",
+      "aliases": [],
+      "icon": "/images/monster-crests/amatsu.webp"
+    },
+    {
+      "id": "daimyohermitaur",
+      "name": "大名蟹",
+      "nameEn": "Daimyo Hermitaur",
+      "aliases": [],
+      "icon": "/images/monster-crests/daimyohermitaur.webp"
     }
   ],
   "armorSets": {
@@ -553,7 +581,11 @@
     "stygian-zinogre": "stygianzinogre",
     "velkhana": "velkhana",
     "brachydios": "brachydios",
-    "aurora-somnacanth": "aurorasomnacanth"
+    "aurora-somnacanth": "aurorasomnacanth",
+    "amatsu": "amatsu",
+    "daimyohermitaur": "daimyohermitaur",
+    "acidic-glavenus": "acidicglavenus",
+    "violet-mizutsune": "violetmizutsune"
   },
   "weapons": {
     "greatjagras_swordshield": "greatjagras",
@@ -1248,6 +1280,60 @@
     "seregios_bow": "seregios",
     "shogunceanataur_bow": "shogunceanataur",
     "velkhana_bow": "velkhana",
-    "brachydios_bow": "brachydios"
+    "brachydios_bow": "brachydios",
+    "violet_mizutsune_swordshield": "violetmizutsune",
+    "acidic_glavenus_swordshield": "acidicglavenus",
+    "amatsu_swordshield": "amatsu",
+    "daimyohermitaur_swordshield": "daimyohermitaur",
+    "violet_mizutsune_dualblades": "violetmizutsune",
+    "acidic_glavenus_dualblades": "acidicglavenus",
+    "amatsu_dualblades": "amatsu",
+    "daimyohermitaur_dualblades": "daimyohermitaur",
+    "violet_mizutsune_greatsword": "violetmizutsune",
+    "acidic_glavenus_greatsword": "acidicglavenus",
+    "amatsu_greatsword": "amatsu",
+    "daimyohermitaur_greatsword": "daimyohermitaur",
+    "violet_mizutsune_longsword": "violetmizutsune",
+    "acidic_glavenus_longsword": "acidicglavenus",
+    "amatsu_longsword": "amatsu",
+    "daimyohermitaur_longsword": "daimyohermitaur",
+    "violet_mizutsune_hammer": "violetmizutsune",
+    "acidic_glavenus_hammer": "acidicglavenus",
+    "amatsu_hammer": "amatsu",
+    "violet_mizutsune_huntinghorn": "violetmizutsune",
+    "acidic_glavenus_huntinghorn": "acidicglavenus",
+    "amatsu_huntinghorn": "amatsu",
+    "daimyohermitaur_huntinghorn": "daimyohermitaur",
+    "violet_mizutsune_lance": "violetmizutsune",
+    "acidic_glavenus_lance": "acidicglavenus",
+    "amatsu_lance": "amatsu",
+    "daimyohermitaur_lance": "daimyohermitaur",
+    "violet_mizutsune_gunlance": "violetmizutsune",
+    "acidic_glavenus_gunlance": "acidicglavenus",
+    "amatsu_gunlance": "amatsu",
+    "daimyohermitaur_gunlance": "daimyohermitaur",
+    "violet_mizutsune_switchaxe": "violetmizutsune",
+    "acidic_glavenus_switchaxe": "acidicglavenus",
+    "amatsu_switchaxe": "amatsu",
+    "daimyohermitaur_switchaxe": "daimyohermitaur",
+    "violet_mizutsune_chargeblade": "violetmizutsune",
+    "acidic_glavenus_chargeblade": "acidicglavenus",
+    "amatsu_chargeblade": "amatsu",
+    "violet_mizutsune_insectglaive": "violetmizutsune",
+    "acidic_glavenus_insectglaive": "acidicglavenus",
+    "amatsu_insectglaive": "amatsu",
+    "daimyohermitaur_insectglaive": "daimyohermitaur",
+    "violet_mizutsune_lightbowgun": "violetmizutsune",
+    "acidic_glavenus_lightbowgun": "acidicglavenus",
+    "amatsu_lightbowgun": "amatsu",
+    "daimyohermitaur_lightbowgun": "daimyohermitaur",
+    "violet_mizutsune_heavybowgun": "violetmizutsune",
+    "acidic_glavenus_heavybowgun": "acidicglavenus",
+    "amatsu_heavybowgun": "amatsu",
+    "daimyohermitaur_heavybowgun": "daimyohermitaur",
+    "violet_mizutsune_bow": "violetmizutsune",
+    "acidic_glavenus_bow": "acidicglavenus",
+    "amatsu_bow": "amatsu",
+    "daimyohermitaur_bow": "daimyohermitaur"
   }
 }
