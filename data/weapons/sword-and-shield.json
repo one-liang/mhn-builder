@@ -72,6 +72,11 @@
       {
         "skillId": "earplugs",
         "level": 1
+      },
+      {
+        "skillId": "water-attack-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/coral_pukeipukei_swordshield.webp"
@@ -266,6 +271,11 @@
       {
         "skillId": "evade-extender",
         "level": 1
+      },
+      {
+        "skillId": "burst-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/pink_rathian_swordshield.webp"
@@ -761,7 +771,7 @@
     "name": "隱密銳劍",
     "nameEn": "Hidden Edge",
     "type": "sword-and-shield",
-    "attack": 2082,
+    "attack": 2186,
     "element": null,
     "affinity": 40,
     "spSkill": "【SP】精準突擊連擊 Lv3",
@@ -1043,5 +1053,97 @@
       }
     ],
     "image": "/images/weapons/brachydios_swordshield.webp"
+  },
+  {
+    "id": "violet_mizutsune_swordshield",
+    "name": "破邪之銀扇姬日陰蝶",
+    "nameEn": "Pure Silver Fan Hime",
+    "type": "sword-and-shield",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】精準突擊連擊 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_swordshield.webp"
+  },
+  {
+    "id": "acidic_glavenus_swordshield",
+    "name": "罪罰戰狂",
+    "nameEn": "Acid Razor",
+    "type": "sword-and-shield",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】精準突擊連擊 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_swordshield.webp"
+  },
+  {
+    "id": "amatsu_swordshield",
+    "name": "凶寶【翠嵐】",
+    "nameEn": "Ominous Treasure",
+    "type": "sword-and-shield",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】精準突擊連擊 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_swordshield.webp"
+  },
+  {
+    "id": "daimyohermitaur_swordshield",
+    "name": "雙重甲殼",
+    "nameEn": "Dual Carapace",
+    "type": "sword-and-shield",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】精準突擊連擊 Lv3",
+    "skills": [
+      {
+        "skillId": "revenge-guard",
+        "level": 1
+      },
+      {
+        "skillId": "follow-up",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_swordshield.webp"
   }
 ]

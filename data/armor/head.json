@@ -1449,5 +1449,93 @@
     ],
     "driftstoneSlots": 1,
     "image": "/images/armor/aurora-somnacanth-head.webp"
+  },
+  {
+    "id": "amatsu-head",
+    "name": "荒天【冠】",
+    "nameEn": "Tempest Crown",
+    "setName": "荒天",
+    "setNameEn": "Tempest",
+    "part": "head",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "amatsu-conversion",
+        "level": 1
+      },
+      {
+        "skillId": "latent-power-secret",
+        "level": 1
+      },
+      {
+        "skillId": "sp-undercurrent",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/amatsu-head.webp"
+  },
+  {
+    "id": "daimyohermitaur-head",
+    "name": "大名蟹頭盔",
+    "nameEn": "Hermitaur Helm",
+    "setName": "大名蟹",
+    "setNameEn": "Daimyo Hermitaur",
+    "part": "head",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "sp-gauge-shield",
+        "level": 1
+      },
+      {
+        "skillId": "jump-master",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 2,
+    "image": "/images/armor/daimyohermitaur-head.webp"
+  },
+  {
+    "id": "acidic-glavenus-head",
+    "name": "斬黃頭盔",
+    "nameEn": "Acidic Glavenus Helm",
+    "setName": "斬黃",
+    "setNameEn": "Acidic Glavenus",
+    "part": "head",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 2
+      },
+      {
+        "skillId": "special-boost",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/acidic-glavenus-head.webp"
+  },
+  {
+    "id": "violet-mizutsune-head",
+    "name": "陰陽術者【頭冠】",
+    "nameEn": "Onmyo Toukan",
+    "setName": "陰陽術者",
+    "setNameEn": "Onmyo",
+    "part": "head",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "lock-on",
+        "level": 1
+      },
+      {
+        "skillId": "taunt",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 2,
+    "image": "/images/armor/violet-mizutsune-head.webp"
   }
 ]

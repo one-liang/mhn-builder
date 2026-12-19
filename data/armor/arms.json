@@ -1437,5 +1437,105 @@
     ],
     "driftstoneSlots": 1,
     "image": "/images/armor/aurora-somnacanth-arms.webp"
+  },
+  {
+    "id": "amatsu-arms",
+    "name": "荒天【袖】",
+    "nameEn": "Tempest Sleeves",
+    "setName": "荒天",
+    "setNameEn": "Tempest",
+    "part": "arms",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "amatsu-conversion",
+        "level": 1
+      },
+      {
+        "skillId": "latent-power-secret",
+        "level": 1
+      },
+      {
+        "skillId": "lock-on",
+        "level": 1
+      },
+      {
+        "skillId": "attack-activation",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/amatsu-arms.webp"
+  },
+  {
+    "id": "daimyohermitaur-arms",
+    "name": "大名蟹腕甲",
+    "nameEn": "Hermitaur Braces",
+    "setName": "大名蟹",
+    "setNameEn": "Daimyo Hermitaur",
+    "part": "arms",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "sp-gauge-shield",
+        "level": 2
+      },
+      {
+        "skillId": "sp-meter-boost",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/daimyohermitaur-arms.webp"
+  },
+  {
+    "id": "acidic-glavenus-arms",
+    "name": "斬黃腕甲",
+    "nameEn": "Acidic Glavenus Braces",
+    "setName": "斬黃",
+    "setNameEn": "Acidic Glavenus",
+    "part": "arms",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "attack-boost-peak",
+        "level": 1
+      },
+      {
+        "skillId": "counter-attack-strength",
+        "level": 1
+      },
+      {
+        "skillId": "attack-activation",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/acidic-glavenus-arms.webp"
+  },
+  {
+    "id": "violet-mizutsune-arms",
+    "name": "陰陽術者【手甲】",
+    "nameEn": "Onmyo Tekkou",
+    "setName": "陰陽術者",
+    "setNameEn": "Onmyo",
+    "part": "arms",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "critical-element",
+        "level": 1
+      },
+      {
+        "skillId": "critical-eye",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/violet-mizutsune-arms.webp"
   }
 ]

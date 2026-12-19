@@ -90,6 +90,11 @@
       {
         "skillId": "earplugs",
         "level": 1
+      },
+      {
+        "skillId": "water-attack-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/coral_pukeipukei_bow.webp",
@@ -310,6 +315,11 @@
       {
         "skillId": "evade-extender",
         "level": 1
+      },
+      {
+        "skillId": "dragon-attack-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/pink_rathian_bow.webp",
@@ -412,6 +422,11 @@
       {
         "skillId": "partbreaker",
         "level": 1
+      },
+      {
+        "skillId": "part-breaker-secret",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/black_diablos_bow.webp",
@@ -1007,7 +1022,7 @@
     "name": "隱密長弓",
     "nameEn": "Hidden Bow",
     "type": "bow",
-    "attack": 2082,
+    "attack": 2186,
     "element": null,
     "affinity": 40,
     "spSkill": "【SP】龍之箭 Lv3",
@@ -1414,5 +1429,121 @@
       "連射箭 lv4"
     ],
     "bottleType": "爆破瓶"
+  },
+  {
+    "id": "violet_mizutsune_bow",
+    "name": "破邪之靈弓葛葉",
+    "nameEn": "Pure Bow Kuzunoha",
+    "type": "bow",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】龍之箭 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_bow.webp",
+    "chargingShots": [
+      "連射箭 lv1",
+      "連射箭 lv2",
+      "連射箭 lv4",
+      "貫通箭 lv4"
+    ],
+    "bottleType": "無"
+  },
+  {
+    "id": "acidic_glavenus_bow",
+    "name": "罪罰弓",
+    "nameEn": "Acidic Arrow",
+    "type": "bow",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】龍之箭 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_bow.webp",
+    "chargingShots": [
+      "連射箭 lv2",
+      "連射箭 lv3",
+      "擴散箭 lv3",
+      "擴散箭 lv4"
+    ],
+    "bottleType": "麻痺瓶"
+  },
+  {
+    "id": "amatsu_bow",
+    "name": "凶弓【小夜嵐】",
+    "nameEn": "Tempest Nightbow",
+    "type": "bow",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】龍之箭 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_bow.webp",
+    "chargingShots": [
+      "連射箭 lv1",
+      "貫通箭 lv2",
+      "貫通箭 lv4",
+      "連射箭 lv4"
+    ],
+    "bottleType": "無"
+  },
+  {
+    "id": "daimyohermitaur_bow",
+    "name": "大鉗水弓",
+    "nameEn": "Daimyo's Warbow",
+    "type": "bow",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】龍之箭 Lv3",
+    "skills": [
+      {
+        "skillId": "sp-gauge-shield",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_bow.webp",
+    "chargingShots": [
+      "貫通箭 lv1",
+      "貫通箭 lv2",
+      "連射箭 lv3",
+      "連射箭 lv4"
+    ],
+    "bottleType": "無"
   }
 ]

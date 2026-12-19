@@ -90,6 +90,11 @@
       {
         "skillId": "earplugs",
         "level": 1
+      },
+      {
+        "skillId": "water-attack-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/coral_pukeipukei_insectglaive.webp",
@@ -358,6 +363,11 @@
       {
         "skillId": "partbreaker",
         "level": 1
+      },
+      {
+        "skillId": "part-breaker-secret",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/black_diablos_insectglaive.webp",
@@ -1441,6 +1451,122 @@
       "performanceType": "力量",
       "attackSystem": "打擊",
       "bonus": "全力共鬥攻擊"
+    }
+  },
+  {
+    "id": "violet_mizutsune_insectglaive",
+    "name": "破邪之薙刀流墨蛺蝶",
+    "nameEn": "Pure Naginata Sumi",
+    "type": "insect-glaive",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】急襲突刺 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_insectglaive.webp",
+    "kinsect": {
+      "name": "女王飛蟲",
+      "type": "共鬥型",
+      "performanceType": "迅速",
+      "attackSystem": "切斷",
+      "bonus": "解除採集限制"
+    }
+  },
+  {
+    "id": "acidic_glavenus_insectglaive",
+    "name": "硫鐵環連",
+    "nameEn": "Sulfurteinn Spiran",
+    "type": "insect-glaive",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】急襲突刺 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_insectglaive.webp",
+    "kinsect": {
+      "name": "齒鉗鍬形蟲",
+      "type": "共鬥型",
+      "performanceType": "力量",
+      "attackSystem": "切斷",
+      "bonus": "全力共鬥攻擊"
+    }
+  },
+  {
+    "id": "amatsu_insectglaive",
+    "name": "凶輪【雲霓】",
+    "nameEn": "Stratus Arc",
+    "type": "insect-glaive",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】急襲突刺 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_insectglaive.webp",
+    "kinsect": {
+      "name": "西納托紅楓蟲",
+      "type": "飛翔型",
+      "performanceType": "力量",
+      "attackSystem": "切斷",
+      "bonus": "制空"
+    }
+  },
+  {
+    "id": "daimyohermitaur_insectglaive",
+    "name": "甲殼降靈棍",
+    "nameEn": "Shell Intoner",
+    "type": "insect-glaive",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】急襲突刺 Lv3",
+    "skills": [
+      {
+        "skillId": "sp-gauge-shield",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_insectglaive.webp",
+    "kinsect": {
+      "name": "鏟刃獨角仙",
+      "type": "共鬥型",
+      "performanceType": "耐力",
+      "attackSystem": "打擊",
+      "bonus": "昏厥威力UP"
     }
   }
 ]

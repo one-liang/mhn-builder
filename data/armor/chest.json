@@ -1437,5 +1437,89 @@
     ],
     "driftstoneSlots": 1,
     "image": "/images/armor/aurora-somnacanth-chest.webp"
+  },
+  {
+    "id": "amatsu-chest",
+    "name": "荒天【衣】",
+    "nameEn": "Tempest Robe",
+    "setName": "荒天",
+    "setNameEn": "Tempest",
+    "part": "chest",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "amatsu-conversion",
+        "level": 1
+      },
+      {
+        "skillId": "maximum-might",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/amatsu-chest.webp"
+  },
+  {
+    "id": "daimyohermitaur-chest",
+    "name": "大名蟹鎧甲",
+    "nameEn": "Hermitaur Mail",
+    "setName": "大名蟹",
+    "setNameEn": "Daimyo Hermitaur",
+    "part": "chest",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "water-attack-peak",
+        "level": 1
+      },
+      {
+        "skillId": "revenge-guard",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/daimyohermitaur-chest.webp"
+  },
+  {
+    "id": "acidic-glavenus-chest",
+    "name": "斬黃鎧甲",
+    "nameEn": "Acidic Glavenus Mail",
+    "setName": "斬黃",
+    "setNameEn": "Acidic Glavenus",
+    "part": "chest",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "lock-on",
+        "level": 1
+      },
+      {
+        "skillId": "fighting-spirit",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/acidic-glavenus-chest.webp"
+  },
+  {
+    "id": "violet-mizutsune-chest",
+    "name": "陰陽術者【狩衣】",
+    "nameEn": "Onmyo Kariginu",
+    "setName": "陰陽術者",
+    "setNameEn": "Onmyo",
+    "part": "chest",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/violet-mizutsune-chest.webp"
   }
 ]
