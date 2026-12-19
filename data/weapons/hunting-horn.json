@@ -111,6 +111,11 @@
       {
         "skillId": "earplugs",
         "level": 1
+      },
+      {
+        "skillId": "water-attack-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/coral_pukeipukei_huntinghorn.webp",
@@ -411,6 +416,11 @@
       {
         "skillId": "evade-extender",
         "level": 1
+      },
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/pink_rathian_huntinghorn.webp",
@@ -1258,7 +1268,7 @@
     "name": "隱密音調",
     "nameEn": "Hidden Harmonic",
     "type": "hunting-horn",
-    "attack": 2082,
+    "attack": 2186,
     "element": null,
     "affinity": 40,
     "spSkill": "【SP】三音演奏 Lv3",
@@ -1700,6 +1710,154 @@
       {
         "name": "攻擊力UP【大】",
         "description": "在一段時間內，大幅提升攻擊力"
+      }
+    ]
+  },
+  {
+    "id": "violet_mizutsune_huntinghorn",
+    "name": "破邪之鈴稻荷神",
+    "nameEn": "Pure Bell Inari",
+    "type": "hunting-horn",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】三音演奏 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_huntinghorn.webp",
+    "melodies": [
+      {
+        "name": "迴避距離UP",
+        "description": "在一段時間內，增加迴避距離"
+      },
+      {
+        "name": "SP計量表加速【小】",
+        "description": "在一段時間內，SP計量表的增加量小幅提升"
+      },
+      {
+        "name": "會心率UP【大】",
+        "description": "在一段時間內，大幅提升會心率"
+      }
+    ]
+  },
+  {
+    "id": "acidic_glavenus_huntinghorn",
+    "name": "硫鐵輝礦",
+    "nameEn": "Sulfurteinn Svild",
+    "type": "hunting-horn",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】三音演奏 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_huntinghorn.webp",
+    "melodies": [
+      {
+        "name": "裂傷無效",
+        "description": "在一定時間內，不會陷入裂傷狀態"
+      },
+      {
+        "name": "聽覺保護【小】",
+        "description": "在一定時間內，不會受到咆哮【小】影響"
+      },
+      {
+        "name": "屬性值UP【大】",
+        "description": "在一段時間內，大幅提升屬性值"
+      }
+    ]
+  },
+  {
+    "id": "amatsu_huntinghorn",
+    "name": "凶琴【秋嵐】",
+    "nameEn": "Autumn Lute",
+    "type": "hunting-horn",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】三音演奏 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_huntinghorn.webp",
+    "melodies": [
+      {
+        "name": "防禦力UP",
+        "description": "在一段時間內，大幅提升防禦力"
+      },
+      {
+        "name": "SP計量表加速【大】",
+        "description": "在一段時間內，SP計量表的累積量大幅提升"
+      },
+      {
+        "name": "攻擊力UP【大】",
+        "description": "在一段時間內，大幅提升攻擊力"
+      }
+    ]
+  },
+  {
+    "id": "daimyohermitaur_huntinghorn",
+    "name": "甲殼響板",
+    "nameEn": "Shell Castanet",
+    "type": "hunting-horn",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】三音演奏 Lv3",
+    "skills": [
+      {
+        "skillId": "sp-gauge-shield",
+        "level": 2
+      },
+      {
+        "skillId": "follow-up",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_huntinghorn.webp",
+    "melodies": [
+      {
+        "name": "火耐性UP",
+        "description": "在一定時間內，減輕火屬性的傷害"
+      },
+      {
+        "name": "後仰無效",
+        "description": "在一定時間內，受到攻擊不會後仰"
+      },
+      {
+        "name": "SP計量表加速【大】",
+        "description": "在一段時間內，SP計量表的累積量大幅提升"
       }
     ]
   }

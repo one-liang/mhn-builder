@@ -1445,5 +1445,93 @@
     ],
     "driftstoneSlots": 1,
     "image": "/images/armor/aurora-somnacanth-legs.webp"
+  },
+  {
+    "id": "amatsu-legs",
+    "name": "荒天【下裳】",
+    "nameEn": "Tempest Hakama",
+    "setName": "荒天",
+    "setNameEn": "Tempest",
+    "part": "legs",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "amatsu-conversion",
+        "level": 1
+      },
+      {
+        "skillId": "latent-power-secret",
+        "level": 1
+      },
+      {
+        "skillId": "hi-water",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/amatsu-legs.webp"
+  },
+  {
+    "id": "daimyohermitaur-legs",
+    "name": "大名蟹護腿",
+    "nameEn": "Hermitaur Greaves",
+    "setName": "大名蟹",
+    "setNameEn": "Daimyo Hermitaur",
+    "part": "legs",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "revenge-guard",
+        "level": 2
+      },
+      {
+        "skillId": "guard",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/daimyohermitaur-legs.webp"
+  },
+  {
+    "id": "acidic-glavenus-legs",
+    "name": "斬黃護腿",
+    "nameEn": "Acidic Glavenus Greaves",
+    "setName": "斬黃",
+    "setNameEn": "Acidic Glavenus",
+    "part": "legs",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      },
+      {
+        "skillId": "follow-up-paralysis",
+        "level": 1
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/acidic-glavenus-legs.webp"
+  },
+  {
+    "id": "violet-mizutsune-legs",
+    "name": "陰陽術者【短袴】",
+    "nameEn": "Onmyo Sashiko",
+    "setName": "陰陽術者",
+    "setNameEn": "Onmyo",
+    "part": "legs",
+    "defense": 197,
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "sp-undercurrent",
+        "level": 2
+      }
+    ],
+    "driftstoneSlots": 1,
+    "image": "/images/armor/violet-mizutsune-legs.webp"
   }
 ]

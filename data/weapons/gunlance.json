@@ -253,6 +253,11 @@
       {
         "skillId": "evade-extender",
         "level": 1
+      },
+      {
+        "skillId": "burst-peak",
+        "level": 1,
+        "requiredCustomEnhancementLevel": 10
       }
     ],
     "image": "/images/weapons/pink_rathian_gunlance.webp",
@@ -847,7 +852,7 @@
     "name": "隱密加農砲",
     "nameEn": "Hidden Cannon",
     "type": "gunlance",
-    "attack": 2082,
+    "attack": 2186,
     "element": null,
     "affinity": 40,
     "spSkill": "【SP】龍擊砲 Lv3",
@@ -1205,6 +1210,110 @@
       }
     ],
     "image": "/images/weapons/brachydios_gunlance.webp",
+    "shellingType": {
+      "name": "通常型",
+      "description": "裝填數多，全彈發射的威力高"
+    }
+  },
+  {
+    "id": "violet_mizutsune_gunlance",
+    "name": "破邪之燈槍飯綱燈花",
+    "nameEn": "Pure Gunlance Izuna",
+    "type": "gunlance",
+    "attack": 2168,
+    "element": {
+      "type": "fire",
+      "value": 760
+    },
+    "affinity": 20,
+    "spSkill": "【SP】龍擊砲 Lv3",
+    "skills": [
+      {
+        "skillId": "fire-attack-boost-secret",
+        "level": 1
+      },
+      {
+        "skillId": "fire-attack",
+        "level": 2
+      }
+    ],
+    "image": "/images/weapons/violet_mizutsune_gunlance.webp",
+    "shellingType": {
+      "name": "擴散型",
+      "description": "砲擊和龍擊砲的威力高"
+    }
+  },
+  {
+    "id": "acidic_glavenus_gunlance",
+    "name": "罪罰銃槍",
+    "nameEn": "Acid Buster",
+    "type": "gunlance",
+    "attack": 2127,
+    "element": {
+      "type": "paralysis",
+      "value": 596
+    },
+    "affinity": -30,
+    "spSkill": "【SP】龍擊砲 Lv3",
+    "skills": [
+      {
+        "skillId": "paralytic-surge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/acidic_glavenus_gunlance.webp",
+    "shellingType": {
+      "name": "通常型",
+      "description": "裝填數多，全彈發射的威力高"
+    }
+  },
+  {
+    "id": "amatsu_gunlance",
+    "name": "凶銃槍【瑞雨】",
+    "nameEn": "Ominous Monsoon",
+    "type": "gunlance",
+    "attack": 2200,
+    "element": {
+      "type": "water",
+      "value": 1380
+    },
+    "affinity": -20,
+    "spSkill": "【SP】龍擊砲 Lv3",
+    "skills": [
+      {
+        "skillId": "elder-dragon-resonance",
+        "level": 1
+      },
+      {
+        "skillId": "amatsu-storm-edge",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/amatsu_gunlance.webp",
+    "shellingType": {
+      "name": "放射型",
+      "description": "前方攻擊範圍廣，蓄力的威力高"
+    }
+  },
+  {
+    "id": "daimyohermitaur_gunlance",
+    "name": "蟹鉗銃槍",
+    "nameEn": "Scissor Gunlance",
+    "type": "gunlance",
+    "attack": 1322,
+    "element": {
+      "type": "water",
+      "value": 1358
+    },
+    "affinity": 0,
+    "spSkill": "【SP】龍擊砲 Lv3",
+    "skills": [
+      {
+        "skillId": "revenge-guard",
+        "level": 1
+      }
+    ],
+    "image": "/images/weapons/daimyohermitaur_gunlance.webp",
     "shellingType": {
       "name": "通常型",
       "description": "裝填數多，全彈發射的威力高"
