@@ -1,16 +1,25 @@
-# Weekly sync of data/ with the official Monster Hunter Now site (https://monsterhunternow.com).
+# Daily sync of data/ with the official Monster Hunter Now site (https://monsterhunternow.com),
+# published straight to the live site.
 #
 # Runs `npm run sync:data`, validates the result, builds the site as a smoke test, and opens (or
-# updates) a single PR from chore/data-sync into main. It never pushes to main; merging the PR
-# triggers deploy.yml as usual.
+# updates) a single PR from chore/data-sync into main with the sync report as its body. Then it
+# publishes: merges that PR into main, starts deploy.yml, and merges main back into develop
+# (Git Flow). The merged PRs are the record of what each sync changed.
 #
 # - Requires Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create
-#   and approve pull requests"; without it the last step fails.
-# - PRs created with GITHUB_TOKEN do not trigger other workflows, so validation and the build run
-#   inside this job, before the PR is opened.
+#   and approve pull requests"; without it the PR step fails.
+# - Set the repository variable DATA_SYNC_AUTO_MERGE to 'false' (Settings → Secrets and variables
+#   → Actions → Variables) to stop after the PR step and merge it by hand again; merging a PR by
+#   hand triggers deploy.yml through the push to main.
+# - Pushes and merges made with GITHUB_TOKEN do not trigger other workflows, so validation and the
+#   build run inside this job before anything is published, and the deploy is started explicitly
+#   with workflow_dispatch (needs `actions: write`). If main gets a branch protection rule that
+#   requires reviews, the merge step fails and the PR waits for a human, as before.
 # - If the sync fails (e.g. the official site changed its markup), the run fails loudly — GitHub
-#   e-mails the owner — and no PR is opened. data/ is only changed after the sync validated it.
-# - When nothing changed upstream, no new PR is opened.
+#   e-mails the owner — and nothing is published. data/ is only changed after the sync validated it.
+# - When nothing changed upstream, no PR is opened and nothing is deployed.
+# - If main cannot be merged into develop cleanly, the run leaves develop alone and says so in the
+#   job summary (the site is already deployed); merge main into develop by hand.
 # - Every run rebuilds chore/data-sync from main and force-pushes it (create-pull-request resets the
 #   branch), so never commit to that branch by hand: put fixes (normally config/overrides.json) on
 #   main, or merge the PR first. If the open PR has commits this workflow did not make, the run
@@ -23,12 +32,13 @@ name: Sync official data
 
 on:
   schedule:
-    - cron: '23 1 * * 1' # Mondays 01:23 UTC = 09:23 Asia/Taipei
+    - cron: '23 1 * * *' # Daily 01:23 UTC = 09:23 Asia/Taipei
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
+  actions: write # start deploy.yml after merging
 
 concurrency:
   group: data-sync
@@ -42,6 +52,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0 # full history, to merge main into develop at the end
 
       - uses: actions/setup-node@v4
         with:
@@ -101,3 +112,61 @@ jobs:
           commit-message: 'chore(data): 同步官方資料'
           title: 'chore(data): 同步官方資料'
           body-path: ${{ runner.temp }}/sync-report.md
+
+      # Publish. Looks the PR up instead of trusting the previous step's outputs, so a PR left open
+      # by an earlier run (or while auto-merge was off) is published too. Retries because GitHub
+      # computes mergeability lazily right after the branch is pushed.
+      - name: Merge pull request
+        id: merge
+        if: vars.DATA_SYNC_AUTO_MERGE != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: chore/data-sync
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$BRANCH&base=main&state=open" --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo '沒有待合併的同步 PR（官方資料沒有變更），不部署。'
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5 6; do
+            if gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --merge; then
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" > /dev/null || true
+              echo "merged=true" >> "$GITHUB_OUTPUT"
+              { echo '## 已上線'; echo; echo "已將 PR #$pr 合併到 main，並啟動部署。"; } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          msg="PR #$pr 無法自動合併到 main，請到 PR 頁面查看原因並手動合併（合併後會自動部署）。"
+          echo "::error::$msg"
+          { echo '## 未上線'; echo; echo "$msg"; } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: Deploy site
+        if: steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      # Git Flow: changes that reach main also go to develop, so the next release does not lack them.
+      - name: Merge main into develop
+        if: steps.merge.outputs.merged == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git ls-remote --exit-code --heads origin develop > /dev/null; then
+            echo '沒有 develop 分支，略過。'
+            exit 0
+          fi
+          git reset --hard -q
+          git clean -fdq
+          git fetch -q origin main develop
+          git checkout -q -B develop origin/develop
+          if git merge --no-ff origin/main -m "Merge branch 'main' into develop"; then
+            git push origin develop
+          else
+            git merge --abort
+            msg='main 無法自動合併回 develop（有衝突），develop 未更新；網站已部署。請手動把 main 合併回 develop。'
+            echo "::warning::$msg"
+            { echo; echo "$msg"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
