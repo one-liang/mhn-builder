@@ -3,7 +3,7 @@ import { useEquipmentStore } from './equipment'
 import { useSkillStore } from './skill'
 import { useBuildStore } from './build'
 import type { ArmorSlot, BuildSlot } from './build'
-import { runAutoBuild } from '~/lib/autoBuildAlgorithm'
+import { capTargetLevels, runAutoBuild } from '~/lib/autoBuildAlgorithm'
 import type { AutoBuildRequest, AutoBuildResult, SkillRecord, TargetSkill, BuildResult } from '~/lib/autoBuildAlgorithm'
 import type { AutoBuildWorkerInput } from '~/lib/autoBuild.worker'
 import type { Armor } from './equipment'
@@ -104,9 +104,8 @@ export const useAutoBuildStore = defineStore('autoBuild', () => {
       const raw = window.localStorage.getItem(SETTINGS_KEY)
       const saved: SavedSettings = raw ? JSON.parse(raw) : {}
       if (Array.isArray(saved.targetSkills)) {
-        targetSkills.value = saved.targetSkills
-          .filter(t => skillStore.getById(t.skillId))
-          .slice(0, 6)
+        const known = saved.targetSkills.filter(t => skillStore.getById(t.skillId)).slice(0, 6)
+        targetSkills.value = capTargetLevels(known, id => skillStore.getById(id)?.maxLevel)
       }
       if (typeof saved.includeDriftstones === 'boolean') includeDriftstones.value = saved.includeDriftstones
       if (typeof saved.weaponType === 'string' && equipmentStore.weapons[saved.weaponType]) {
@@ -147,8 +146,11 @@ export const useAutoBuildStore = defineStore('autoBuild', () => {
 
   function buildRequest(): AutoBuildRequest {
     const lockedArmor: Partial<Record<ArmorSlot, Armor>> = {}
+    const lockedDriftstones: AutoBuildRequest['lockedDriftstones'] = {}
     for (const p of ARMOR_SLOTS) {
-      if (lockedSlots.value.has(p) && buildStore[p]) lockedArmor[p] = toRaw(buildStore[p]!)
+      if (!lockedSlots.value.has(p) || !buildStore[p]) continue
+      lockedArmor[p] = toRaw(buildStore[p]!)
+      lockedDriftstones[p] = [...buildStore.driftstoneSkills[p]]
     }
     const request: AutoBuildRequest = {
       targetSkills: targetSkills.value.map(t => ({ ...t })),
@@ -156,6 +158,7 @@ export const useAutoBuildStore = defineStore('autoBuild', () => {
       includeDriftstones: includeDriftstones.value,
       driftstoneSkillIds: DRIFTSTONE_SKILL_IDS,
       lockedArmor,
+      lockedDriftstones,
     }
     if (weaponLocked.value) {
       if (buildStore.weapon) request.lockedWeapon = toRaw(buildStore.weapon)

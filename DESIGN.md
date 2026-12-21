@@ -305,7 +305,7 @@ Generous, consistent rounding: 20px cards, 28px sheets (top corners on phones), 
 One row per piece in the build page's gear card: a 56px art tile with the monster's crest (or the material set's icon) as a 28px round badge on its bottom-right corner, then the slot label, the name (17px bold) and its skills (13px, names wrap at `<wbr>` hints with the level glued to the last line), and the lock toggle on the right. Driftstone sockets get their own line under the skills, aligned with the name: 36px pills (44px touch target) that wrap, a filled one on the ground colour with a gem icon and the skill name (truncated, never squeezing the row), an empty one dashed with 「＋ 漂流石」. Hovering the piece lights the whole row. The same corner badge sits on gear thumbnails in 我的配裝 and on the plates of the shared PNG card.
 
 ### Skill Board (signature)
-Rows of skill name, level pips and an Inter total ("5/5"). Pips are 18×8px round bars in the skill's category colour; empty pips are the unlit grey, overflow pips are hatched after a 1px stop. New pips pop in on a spring. Rows open to list the pieces that supply each skill.
+Rows of skill name, level pips and an Inter total ("5/5"). Pips are 18×8px round bars in the skill's category colour; empty pips are the unlit grey, overflow pips are hatched after a 1px stop. New pips pop in on a spring. Rows open to list the pieces that supply each skill. When driftstones only push a skill past its max, a line under the row says how many add nothing, with a small secondary 取下 button (undo in the toast).
 
 ### Sheet
 Bottom sheet on phones (28px top corners, grab handle), centred card on wide screens; rises on a spring with a dimmed backdrop. Title 22px black weight with a round grey close button.
