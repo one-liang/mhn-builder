@@ -4,11 +4,13 @@ import { useBuildStore, type ArmorSlot } from '~/stores/build'
 import { useSkillStore } from '~/stores/skill'
 import { getPartName } from '~/stores/equipment'
 import { namePhrases } from '~/lib/skillNames'
+import { spareSockets } from '~/lib/driftstones'
 
 /**
  * The skill ledger: a fixed-column table that updates in place. Rows keep the
  * catalogue order, so swapping gear changes values without shuffling rows.
- * Each row opens to show which pieces supply its levels.
+ * Each row opens to show which pieces supply its levels. A skill past its max offers to
+ * take out the driftstones that add nothing.
  */
 const buildStore = useBuildStore()
 const skillStore = useSkillStore()
@@ -52,6 +54,24 @@ const sources = computed(() => {
   }
   return map
 })
+
+// Driftstones that only push a skill past its max, by skill
+const spare = computed(() => new Map(
+  entries.value
+    .filter(e => e.overflow)
+    .map(e => [e.id, spareSockets(buildStore.driftstoneSkills, e.id, e.total - e.max)] as const)
+    .filter(([, sockets]) => sockets.length),
+))
+
+const { show: showToast } = useToast()
+
+function removeSpare(id: string, name: string) {
+  const sockets = spare.value.get(id)
+  if (!sockets) return
+  const snapshot = buildStore.serialize()
+  for (const { part, index } of sockets) buildStore.setDriftstoneSkill(part, index, null)
+  showToast(`已取下 ${sockets.length} 顆${name}漂流石`, () => buildStore.deserialize(snapshot))
+}
 
 // Skills present at first paint stay still; a skill that arrives later heats in.
 const initialIds = ref<Set<string> | null>(null)
@@ -118,6 +138,17 @@ function toggle(id: string) {
               aria-hidden="true"
             />
           </button>
+          <div v-if="spare.has(entry.id)" class="flex items-center justify-between gap-3 pl-4 pr-3 pb-3">
+            <p class="text-[13px] text-ink-2">
+              <span class="stamp text-[14px] font-bold text-ink">{{ spare.get(entry.id)!.length }}</span> 顆漂流石沒有作用
+            </p>
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary flex-shrink-0"
+              :aria-label="`取下 ${spare.get(entry.id)!.length} 顆多餘的${entry.name}漂流石`"
+              @click="removeSpare(entry.id, entry.name)"
+            >取下</button>
+          </div>
           <ul
             v-show="open.has(entry.id)"
             :id="`src-${entry.id}`"

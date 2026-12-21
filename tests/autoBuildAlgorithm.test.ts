@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { runAutoBuild } from '~/lib/autoBuildAlgorithm'
+import { capTargetLevels, runAutoBuild } from '~/lib/autoBuildAlgorithm'
 import type { Armor, Weapon } from '~/stores/equipment'
 
 type Part = Armor['part']
@@ -92,6 +92,41 @@ describe('runAutoBuild', () => {
     expect(on.builds[0]!.coveragePercent).toBe(100)
   })
 
+  it('counts the driftstones a locked piece keeps, so the plan matches what gets applied', () => {
+    const all = emptyArmor()
+    for (const p of PARTS) all[p].push(armor('slot', p, [], 1))
+    const { builds } = runAutoBuild({
+      targetSkills: [{ skillId: 'attack-boost', desiredLevel: 5 }],
+      includeDriftstones: true,
+      driftstoneSkillIds: new Set(['attack-boost']),
+      lockedArmor: { head: all.head[0]!, legs: all.legs[0]!, waist: all.waist[0]! },
+      lockedDriftstones: { head: ['guard'], legs: ['attack-boost'] },
+    }, all, skillMap)
+    const plan = builds[0]!
+    // Locked sockets stay as they are: the wrong skill, the right one, and an empty one
+    expect(plan.driftstoneAssignments).toEqual({
+      head: ['guard'], chest: ['attack-boost'], arms: ['attack-boost'], waist: [], legs: ['attack-boost'],
+    })
+    expect(plan.skillSummary.find(s => s.id === 'attack-boost')!.total).toBe(3)
+    expect(plan.unmetSkills).toEqual([{ skillId: 'attack-boost', name: '攻擊', missing: 2 }])
+  })
+
+  it('does not push a skill past its max on top of a locked piece\'s driftstone', () => {
+    const all = emptyArmor()
+    for (const p of PARTS) all[p].push(armor('slot', p, [], 1))
+    const { builds } = runAutoBuild({
+      targetSkills: [{ skillId: 'focus', desiredLevel: 3 }],
+      includeDriftstones: true,
+      driftstoneSkillIds: new Set(['focus']),
+      lockedArmor: { legs: all.legs[0]! },
+      lockedDriftstones: { legs: ['focus'] },
+    }, all, new Map([['focus', { id: 'focus', maxLevel: 3, name: '集中' }]]))
+    const stones = Object.values(builds[0]!.driftstoneAssignments!).flat().filter(Boolean)
+    expect(builds[0]!.driftstoneAssignments!.legs).toEqual(['focus'])
+    expect(stones).toHaveLength(3)
+    expect(builds[0]!.skillSummary).toEqual([{ id: 'focus', name: '集中', total: 3, max: 3, overflow: false }])
+  })
+
   it('returns at most the requested number of builds, best first', () => {
     const all = emptyArmor()
     for (const p of PARTS) {
@@ -149,5 +184,17 @@ describe('runAutoBuild', () => {
 
     const noPool = runAutoBuild({ targetSkills: [{ skillId: 'attack-boost', desiredLevel: 5 }] }, all, skillMap)
     expect(noPool.builds[0]!.weapon).toBeNull()
+  })
+})
+
+describe('capTargetLevels', () => {
+  it('lowers targets saved before a data sync cut the skill\'s max level', () => {
+    const max: Record<string, number> = { focus: 3, 'attack-boost': 5 }
+    const saved = [{ skillId: 'focus', desiredLevel: 5 }, { skillId: 'attack-boost', desiredLevel: 4 }, { skillId: 'gone', desiredLevel: 2 }]
+    expect(capTargetLevels(saved, id => max[id])).toEqual([
+      { skillId: 'focus', desiredLevel: 3 },
+      { skillId: 'attack-boost', desiredLevel: 4 },
+      { skillId: 'gone', desiredLevel: 2 },
+    ])
   })
 })

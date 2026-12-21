@@ -49,3 +49,18 @@ export function groupDriftstones(stones: StoneRecord[]): DriftstoneGroups {
       .map(s => ({ stoneId: s.id, name: s.name, skillId: s.skillIds[0]! })),
   }
 }
+
+/**
+ * Sockets to empty when a skill is `excess` levels over its max: that many of the sockets
+ * holding it (one level each), last ones first, or all of them when gear alone is over.
+ */
+export function spareSockets<P extends string>(
+  sockets: Record<P, (string | null)[]>,
+  skillId: string,
+  excess: number,
+): { part: P; index: number }[] {
+  const holding = (Object.keys(sockets) as P[]).flatMap(part =>
+    sockets[part].flatMap((id, index) => (id === skillId ? [{ part, index }] : [])),
+  )
+  return holding.reverse().slice(0, Math.max(0, excess))
+}
