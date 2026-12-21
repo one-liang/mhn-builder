@@ -26,9 +26,12 @@ export interface AutoBuildRequest {
   includeDriftstones?: boolean // if true, optimally assign driftstone slots
   driftstoneSkillIds?: Set<string> // skill IDs achievable via driftstone; non-members get boosted scoring weight
   lockedArmor?: Partial<Record<ArmorPart, Armor>> // locked armor pieces to use as-is
+  lockedDriftstones?: LockedDriftstones // driftstones that stay in the locked pieces
   weapons?: Weapon[]          // weapons to choose from (usually one weapon type)
   lockedWeapon?: Weapon       // locked weapon to use as-is; overrides `weapons`
 }
+
+type LockedDriftstones = Partial<Record<ArmorPart, (string | null)[]>>
 
 export interface BuildResult {
   rank: number
@@ -79,6 +82,22 @@ type ArmorPart = typeof ARMOR_PARTS[number]
 /** Normalize skill IDs: weapon data uses underscores, skills.json uses hyphens */
 function normalizeId(id: string): string {
   return id.replace(/_/g, '-')
+}
+
+// ── Target levels ────────────────────────────────────────────────────────────
+
+/**
+ * Lower targets that ask for more than a skill's max level. Saved targets can predate a
+ * data sync that cut the max (集中 went from Lv5 to Lv3) and could then never be met.
+ */
+export function capTargetLevels(
+  targets: TargetSkill[],
+  maxLevelOf: (skillId: string) => number | undefined,
+): TargetSkill[] {
+  return targets.map(t => ({
+    ...t,
+    desiredLevel: Math.min(t.desiredLevel, maxLevelOf(t.skillId) ?? t.desiredLevel),
+  }))
 }
 
 // ── Candidate selection ──────────────────────────────────────────────────────
@@ -201,6 +220,8 @@ export function selectWeaponCandidates(
  * Greedily assign driftstone slots to target skills.
  * Each slot is filled with the target skill that has the highest remaining shortage.
  * Only assigns skills that are in `achievableIds` (real driftstone skills).
+ * Locked pieces keep the driftstones they have (`locked`, one entry per locked part): those count
+ * toward the totals before any free slot is filled, and their empty slots stay empty.
  * Mutates `runningTotals` in-place (pass a Map copy if you need to preserve the original).
  */
 function assignDriftstones(
@@ -209,14 +230,24 @@ function assignDriftstones(
   runningTotals: Map<string, number>,
   skillMap: Map<string, SkillRecord>,
   achievableIds: Set<string>,
+  locked: LockedDriftstones,
 ): Record<ArmorPart, (string | null)[]> {
   const assignments: Record<ArmorPart, (string | null)[]> = {
     head: [], chest: [], arms: [], waist: [], legs: [],
   }
 
   for (const part of ARMOR_PARTS) {
+    const kept = locked[part]
+    if (!kept) continue
+    assignments[part] = kept
+    for (const id of kept) {
+      if (id) runningTotals.set(id, (runningTotals.get(id) ?? 0) + 1)
+    }
+  }
+
+  for (const part of ARMOR_PARTS) {
     const piece = armor[part]
-    if (!piece || piece.driftstoneSlots === 0) continue
+    if (!piece || locked[part] || piece.driftstoneSlots === 0) continue
 
     for (let i = 0; i < piece.driftstoneSlots; i++) {
       let bestSkill: string | null = null
@@ -280,6 +311,7 @@ function evaluateCombo(
   skillMap: Map<string, SkillRecord>,
   includeDriftstones: boolean,
   driftstoneSkillIds: Set<string>,
+  lockedDriftstones: LockedDriftstones,
 ): EvalResult {
   const baseTotals = aggregateSkills(weapon, armor)
 
@@ -288,7 +320,7 @@ function evaluateCombo(
 
   if (includeDriftstones) {
     totals = new Map(baseTotals)  // copy so assignDriftstones can mutate freely
-    driftstoneAssignments = assignDriftstones(armor, targetSkills, totals, skillMap, driftstoneSkillIds)
+    driftstoneAssignments = assignDriftstones(armor, targetSkills, totals, skillMap, driftstoneSkillIds, lockedDriftstones)
   } else {
     totals = baseTotals
   }
@@ -376,8 +408,10 @@ export function runAutoBuild(
   const candidateDriftstoneIds = includeDriftstones ? driftstoneSkillIds : undefined
 
   const armorCandidates = {} as Record<ArmorPart, Armor[]>
+  const lockedDriftstones: LockedDriftstones = {}
   for (const part of ARMOR_PARTS) {
     const locked = request.lockedArmor?.[part]
+    if (locked) lockedDriftstones[part] = request.lockedDriftstones?.[part] ?? []
     armorCandidates[part] = locked
       ? [locked]
       : selectArmorCandidates(part, allArmor[part], targetSkills, candidateDriftstoneIds)
@@ -406,7 +440,7 @@ export function runAutoBuild(
               searchedCombos++
               const armorMap = { head, chest, arms, waist, legs }
               const { score, totals, driftstoneAssignments } = evaluateCombo(
-                weapon, armorMap, targetSkills, skillMap, includeDriftstones, driftstoneSkillIds,
+                weapon, armorMap, targetSkills, skillMap, includeDriftstones, driftstoneSkillIds, lockedDriftstones,
               )
               const defense = head.defense + chest.defense + arms.defense + waist.defense + legs.defense
               const key = { score, attack, defense }
